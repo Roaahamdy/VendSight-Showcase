@@ -2,166 +2,343 @@
 
 ### AI-Powered IT Vendor Intelligence Platform
 
+**Turning fragmented vendor data, contractual obligations, and operational records into intelligent, evidence-based insights.**
+
 **AI Engineering · Data Engineering · Software Engineering**
 
-**Python | Qwen3 | Ollama | RAG | ChromaDB | SQLite | Streamlit**
+**Python · Qwen3 · Ollama · RAG · ChromaDB · SQLite · Streamlit**
 
-**Project Status:** Completed Functional Prototype · Enterprise Readiness in Progress
-
----
-
-## Overview
-
-**VendSight** is a local-first AI-powered platform developed to support IT Vendor Relationship Management (VRM) through intelligent data analysis, SLA monitoring, and contractual document intelligence.
-
-The project combines **data engineering, structured analytics, Retrieval-Augmented Generation (RAG), and local Large Language Models (LLMs)** to transform vendor operational data into actionable insights.
-
-Unlike a traditional reporting dashboard, VendSight includes an AI Assistant capable of interpreting natural-language questions, selecting appropriate analytical tools, retrieving verified contractual evidence, and generating context-aware answers.
-
-The platform was independently developed as a practical AI and Data Engineering project, with an architecture designed for future on-premises enterprise deployment.
+**Project Status:** Functional Prototype Completed | Enterprise Product Development Ongoing
 
 ---
 
-## Application Screenshots
+## The Vision
 
-The following screenshots demonstrate selected features of the working VendSight application, using synthetic data.
+Organizations depend on technology vendors to deliver critical services, maintain systems, and meet contractual service-level agreements.
 
-| Application View | Description |
+However, understanding how well those vendors perform often requires analyzing multiple Excel reports, reviewing SLA contracts, comparing historical data, and manually investigating recurring operational issues.
+
+**VendSight was developed to address this challenge.**
+
+It is a local-first, AI-powered IT Vendor Intelligence platform that brings structured operational data, contractual documents, performance analytics, and natural-language AI assistance into one integrated application.
+
+The goal is not simply to visualize vendor performance, but to make vendor information **easier to access, analyze, verify, and act upon**.
+
+Rather than searching through multiple files or manually calculating performance indicators, users can explore interactive dashboards and ask questions directly about their vendor data.
+
+---
+
+## Why This Project Matters
+
+Traditional vendor reporting tools can answer questions such as:
+
+*How many service requests did a vendor receive?*
+
+But more complex questions require connecting multiple sources of information:
+
+- What contractual obligations did the vendor agree to?
+- How does actual SLA performance compare with contractual targets?
+- Which technical issues occur repeatedly?
+- How has vendor performance changed across reporting years?
+- Can an AI Assistant explain these findings using verifiable evidence?
+
+Answering these questions reliably requires more than a dashboard or a standalone chatbot.
+
+**VendSight combines data engineering, deterministic analytics, and AI-powered document intelligence to address these challenges within a unified architecture.**
+
+The platform is designed around local processing, making it particularly relevant to organizations that prefer to keep sensitive operational information within their own infrastructure.
+
+---
+
+## Explore VendSight
+
+### Application Screenshots
+
+The following screenshots highlight selected capabilities of the working application, demonstrated using synthetic data.
+
+| Application View | What It Demonstrates |
 |---|---|
-| [Overview Dashboard](Overview.png) | Vendor portfolio metrics, evaluations, reporting filters, and performance indicators |
-| [Service Request Analytics](Service%20Requests.png) | SR volume, severity distribution, and SLA compliance analysis |
-| [Year-over-Year Performance](Year%20Over%20Year.png) | Historical reporting and annual vendor performance comparisons |
-| [Average Resolution Time](Average%20Resolution%20time.png) | Vendor resolution-time analytics across service request severities |
+| [Overview Dashboard](Overview.png) | Vendor portfolio visibility, performance indicators, and reporting controls |
+| [Service Request Analytics](Service%20Requests.png) | Service request distribution, severity analysis, and vendor performance |
+| [Year-over-Year Analysis](Year%20Over%20Year.png) | Historical performance trends and annual comparisons |
+| [Average Resolution Time](Average%20Resolution%20time.png) | Resolution-time analysis across vendors and incident severities |
 
-**The screenshots represent only a portion of VendSight's implemented functionality.** The platform also includes backend AI intelligence, document retrieval, data ingestion, synchronization, and auditing components.
-
----
-
-## Key Capabilities
-
-### 1. AI Engineering & Intelligent Automation
-
-- **Local LLM Integration:** Runs Qwen3 4B Instruct locally through Ollama.
-- **Hybrid RAG Architecture:** Combines semantic document retrieval with structured SQLite analytics.
-- **AI Intent Analysis:** Determines whether a question requires analytics, contractual documents, or both.
-- **Intelligent Tool Orchestration:** Plans and executes approved backend tools according to user intent.
-- **Evidence-Grounded Answers:** Uses retrieved operational records and document evidence to support responses.
-- **AI-Assisted Incident Analysis:** Categorizes recurring technical issues using SR descriptions.
-- **Hallucination Mitigation:** Includes source verification and deterministic validation of SR references and analytical counts.
-
-### 2. Data Engineering & Processing
-
-- Excel ingestion pipelines for vendor service requests and annual surveys.
-- Vendor onboarding and configurable data mappings.
-- Data validation, transformation, and SQLite storage.
-- Unified data synchronization across multiple data sources.
-- Historical SR reporting and duplicate-prevention logic.
-- File-change tracking and audit logging.
-- SQLite backup and recovery verification.
-
-### 3. SLA & Vendor Performance Intelligence
-
-- SLA compliance monitoring and vendor performance analysis.
-- Service request trends and severity distribution.
-- Average resolution-time reporting.
-- Vendor comparisons across reporting years.
-- Survey-based performance evaluation.
-- Contractual SLA document extraction and retrieval.
-- SLA document version tracking and SHA-256 integrity verification.
-
-### 4. Interactive Application
-
-VendSight provides a Streamlit-based interface covering:
-
-- Vendor Performance Overview
-- Service Request Explorer
-- AI Vendor Assistant
-- SLA Document Explorer
-- Data Quality Monitoring
-- Data Synchronization
-- Audit History
-
-The application integrates traditional analytical dashboards with AI-assisted question answering.
+**These screenshots represent only part of the project.** Much of VendSight's engineering lies behind the interface, including its AI orchestration, RAG pipelines, data processing services, and evidence verification mechanisms.
 
 ---
 
-## System Architecture
+## What I Built
 
-VendSight uses a modular architecture that separates data processing, analytics, document intelligence, and AI orchestration.
+VendSight brings together several engineering disciplines within a single application.
 
-**Structured Data Pipeline**
+### 1. AI-Powered Vendor Intelligence
 
-Excel Reports → Data Validation & Transformation → SQLite → Analytics Services
+Developed a local AI Assistant that interprets natural-language questions and connects them to relevant vendor information.
 
-**Document Intelligence Pipeline**
+Implemented capabilities include:
 
-SLA PDFs → Text Extraction → Chunking → Embeddings → ChromaDB → Verified Retrieval
+- Local LLM inference using **Qwen3 4B Instruct through Ollama**.
+- AI-based intent classification and question routing.
+- Custom tool planning and orchestration.
+- Hybrid question answering across structured and unstructured information.
+- Evidence-grounded response generation.
+- Source references for operational records and contractual documents.
+- Validation mechanisms designed to reduce unsupported or fabricated answers.
 
-**AI Intelligence Layer**
+Instead of relying entirely on language-model-generated reasoning, VendSight delegates operational calculations to Python and SQL functions.
 
-User Question → Intent Analyzer → Tool Orchestrator → Structured Analytics / Document Retrieval → Local Qwen3 → Evidence-Grounded Answer
+This separation helps maintain consistency between the source data and reported results.
 
-**Presentation Layer**
+### 2. Hybrid RAG Architecture
 
-Streamlit + Plotly → Interactive Dashboards & AI Vendor Assistant
+Designed and implemented a Retrieval-Augmented Generation pipeline for contractual SLA documents.
 
-### Architectural Highlights
+The pipeline processes PDF files, extracts text, generates semantic embeddings, and stores indexed document chunks in ChromaDB.
 
-- **Local-first processing:** Core AI inference and data processing run locally rather than relying on hosted LLM APIs.
-- **Separation of concerns:** Dedicated services for ingestion, analytics, document retrieval, and orchestration.
-- **Traceability:** Operational and document-based answers can reference underlying records and sources.
-- **Data integrity:** File hashing, version tracking, validation, and auditing support reliable processing.
-- **Extensibility:** Modular components provide a foundation for future enterprise integration and deployment.
+Implemented technologies and techniques include:
+
+- PDF text extraction with PyMuPDF.
+- Semantic embeddings using **all-MiniLM-L6-v2**.
+- Local vector indexing with ChromaDB.
+- Vendor-aware document retrieval.
+- Source and page references.
+- SHA-256 source-file verification.
+- SLA document version tracking.
+
+A distinguishing feature is the combination of document retrieval with structured operational analytics.
+
+**The system can use verified contractual evidence and recorded performance metrics within the same analytical workflow.**
+
+### 3. Data Engineering & Pipeline Development
+
+Built Python-based ingestion and synchronization workflows to process vendor operational information from multiple source files.
+
+The implementation includes:
+
+- Excel ingestion for service request reports.
+- Annual vendor survey processing.
+- Vendor onboarding and configurable source mappings.
+- Data validation and transformation.
+- Structured SQLite storage.
+- Historical reporting consistency.
+- Existing-record updates and duplicate prevention.
+- File-change detection and synchronization tracking.
+- Audit-event logging.
+- Database backups and recovery verification.
+
+A unified synchronization process coordinates vendor onboarding, structured data ingestion, SLA document processing, and source tracking.
+
+The pipelines provide the structured foundation required for both dashboard analytics and AI-assisted queries.
+
+### 4. Vendor Performance & SLA Analytics
+
+Developed analytical services and interactive dashboards that turn operational records into measurable vendor performance indicators.
+
+Implemented analysis includes:
+
+- SLA compliance percentages.
+- Service request volumes.
+- Complied versus failed service requests.
+- Severity-based distributions.
+- Average resolution times.
+- Vendor performance comparisons.
+- Annual performance trends.
+- Survey-based evaluations.
+- Data quality and synchronization visibility.
+
+The reporting logic preserves each service request's original opening year, including cases where incidents are resolved in subsequent years.
+
+This supports consistent historical reporting without counting the same incident in multiple reporting periods.
+
+### 5. AI-Assisted Incident Intelligence
+
+Implemented an incident-analysis workflow that uses service request descriptions to identify recurring technical issue categories.
+
+The workflow combines AI-assisted interpretation with Python-based verification.
+
+Rather than allowing the language model to freely invent incident counts or identifiers, VendSight validates returned SR references and calculates category totals programmatically.
+
+This approach was developed to improve the traceability of AI-assisted incident analysis.
+
+Issue categories are treated as interpretations of available descriptions, not automatically verified root causes.
+
+---
+
+## How VendSight Works
+
+The architecture separates operational analytics, document intelligence, and AI reasoning into dedicated components.
+
+### Structured Data Pipeline
+
+**Vendor Excel Reports → Validation & Transformation → SQLite → Analytics Services**
+
+Handles service requests, vendor performance records, surveys, and SLA calculations.
+
+### Document Intelligence Pipeline
+
+**SLA PDFs → Text Extraction → Chunking → Embeddings → ChromaDB → Verified Retrieval**
+
+Makes contractual information searchable while preserving source traceability.
+
+### Intelligent Orchestration Layer
+
+**User Question → Intent Analysis → Tool Planning → Data Retrieval → Local LLM → Evidence-Grounded Answer**
+
+Determines whether a question requires SQL analytics, document evidence, or a combination of both.
+
+### Presentation Layer
+
+**Streamlit + Plotly → Interactive Dashboards and AI Vendor Assistant**
+
+Provides an interface for exploring vendor data and interacting with the intelligence services.
+
+---
+
+## Real-World Questions VendSight Is Designed to Answer
+
+The following examples illustrate the value of combining AI with structured data and document retrieval.
+
+| Business Question | How VendSight Approaches It |
+|---|---|
+| What was Oracle's SLA compliance in 2026? | Retrieves recorded operational performance from SQLite analytics |
+| What is Oracle's contractual P1 resolution target? | Retrieves relevant information from an indexed SLA document |
+| Compare actual SLA compliance against contractual targets. | Combines operational analytics with verified contractual evidence |
+| What are the most common technical issues for a vendor? | Categorizes available SR descriptions and verifies the associated records |
+| How has vendor performance changed over time? | Uses historical reporting data and analytical calculations |
+
+These scenarios demonstrate why VendSight goes beyond a conventional BI dashboard or document chatbot.
+
+Its architecture is built to connect information sources that would otherwise require separate analysis.
+
+---
+
+## Engineering Decisions That Matter
+
+Developing VendSight involved more than integrating existing libraries.
+
+Several design decisions were made to address practical reliability and data-processing challenges.
+
+| Engineering Challenge | Design Approach |
+|---|---|
+| LLMs can generate unsupported numerical answers | Use deterministic Python and SQL analytics for operational calculations |
+| Contractual information can become outdated | Verify retrieved document evidence against source-file hashes |
+| Questions may require multiple information sources | Implement hybrid tool orchestration |
+| AI-generated incident references may be incorrect | Validate SR identifiers and calculate totals programmatically |
+| Vendor reports change over time | Implement synchronization, validation, and file tracking |
+| Historical incidents can span multiple years | Preserve reporting-year attribution using opening dates |
+| Operational processing requires traceability | Maintain audit events and source information |
+
+**The central engineering principle behind VendSight is that AI should assist interpretation while verified data and deterministic functions remain responsible for factual calculations.**
+
+This is particularly important in applications where inaccurate information could affect business decisions.
 
 ---
 
 ## Technology Stack
 
-| Category | Technologies |
+| Engineering Area | Technologies |
 |---|---|
 | Programming | Python 3.13, SQL |
-| Local LLM | Ollama, Qwen3 4B Instruct |
-| RAG & Embeddings | Sentence Transformers, all-MiniLM-L6-v2 |
-| Vector Database | ChromaDB |
-| Structured Database | SQLite |
-| Data Engineering | pandas, openpyxl |
+| Local AI | Ollama, Qwen3 4B Instruct |
+| Retrieval-Augmented Generation | ChromaDB, Sentence Transformers |
+| Embeddings | all-MiniLM-L6-v2 |
+| Structured Data | SQLite |
+| Data Processing | pandas, openpyxl |
 | Document Processing | PyMuPDF |
-| Data Visualization | Streamlit, Plotly |
-| AI Orchestration | Custom Python tool orchestration |
-| Data Integrity | SHA-256, audit logging, SQLite backups |
+| Visualization | Streamlit, Plotly |
+| AI Orchestration | Custom Python services |
+| Data Integrity | SHA-256, audit logging, database backups |
 | Development | Git, GitHub, VS Code |
 
 ---
 
-## Engineering Challenges & Solutions
+## Technical Validation & Reliability
 
-| Challenge | Implemented Approach |
-|---|---|
-| Retrieving contractual facts accurately | RAG with source-file verification and document references |
-| Answering operational questions reliably | SQLite-backed analytical functions |
-| Questions requiring multiple data sources | Hybrid AI tool orchestration |
-| Preventing invented incident records | SR identity validation and Python-based counting |
-| Processing changing vendor reports | Data synchronization, validation, and file tracking |
-| Maintaining historical reporting consistency | Opening-year attribution and existing-record updates |
-| Tracking contractual document changes | SHA-256 verification and SLA version management |
+VendSight has been exercised through targeted development scenarios using synthetic datasets.
 
-These design decisions reflect the project's emphasis on **reliability, traceability, and practical AI integration**.
+The implemented system has demonstrated functioning workflows across data ingestion, synchronization, SLA calculations, document retrieval, intent classification, tool orchestration, and hybrid AI question answering.
+
+Reliability-oriented features include:
+
+- Source-grounded document retrieval.
+- Validation of operational identifiers and analytical counts.
+- Data quality and ingestion checks.
+- Audit logging and synchronization tracking.
+- Database backup and isolated restore verification.
+
+These measures establish a foundation for reliable behavior but do not replace comprehensive benchmarks, security reviews, load testing, or production acceptance testing.
+
+**The focus is on building an AI application whose outputs can be traced back to underlying data rather than treating generated responses as inherently reliable.**
 
 ---
 
-## Testing & Technical Validation
+## Project Evolution
 
-VendSight has undergone targeted development testing using synthetic datasets.
+### Functional Prototype — Implemented
 
-Successfully exercised scenarios include:
+The current VendSight milestone includes:
 
-- AI intent classification across six representative questions.
-- Structured vendor analytics and SLA performance queries.
-- Verified contractual SLA document retrieval.
-- Analytics-only and hybrid tool-plan execution.
-- AI-assisted incident categorization with verified SR references.
-- Six-stage data synchronization.
-- Historical service request reporting.
-- SQLite backup and isolated restore verification.
+- Working data ingestion and synchronization pipelines.
+- Vendor performance and SLA analytics.
+- Interactive dashboard interfaces.
+- Local PDF-based RAG.
+- Qwen3 integration.
+- AI intent analysis and tool orchestration.
+- Hybrid analytical and contractual question answering.
+- AI-assisted incident categorization.
+- Source verification, auditing, and targeted functional testing.
 
-**Testing
+### Enterprise Readiness — Future Development
+
+The next engineering phase will focus on preparing VendSight for secure, reliable organizational use.
+
+Priorities include:
+
+- Enterprise authentication and role-based permissions.
+- Expanded automated regression testing.
+- Formal AI accuracy and hallucination evaluation.
+- Performance and scalability optimization.
+- Deployment automation and containerization.
+- CI/CD pipelines.
+- Operational monitoring and disaster recovery.
+- Secure on-premises deployment and user acceptance testing.
+
+The current project is a **completed functional prototype milestone**, not a production-certified enterprise application.
+
+---
+
+## What This Project Demonstrates
+
+VendSight reflects hands-on engineering experience across three interconnected domains.
+
+**AI Engineering**
+
+Designing RAG pipelines, integrating local LLMs, implementing AI intent analysis, building tool orchestration, and developing evidence-grounded generation workflows.
+
+**Data Engineering**
+
+Building ingestion pipelines, transforming and validating structured data, maintaining SQL-backed analytics, tracking data changes, and preserving reporting consistency.
+
+**Software Engineering**
+
+Designing modular Python services, integrating multiple storage systems, creating interactive applications, implementing recovery mechanisms, and making architectural trade-offs based on application requirements.
+
+The project demonstrates an approach to software development where **AI capabilities are integrated into a functional business application rather than developed as an isolated demonstration**.
+
+---
+
+## About VendSight
+
+VendSight is an independently developed AI and Data Engineering portfolio project inspired by real challenges in IT Vendor Relationship Management.
+
+Its long-term vision is to evolve into a commercially viable, locally deployable platform that supports more efficient, transparent, and data-driven vendor management.
+
+The current prototype has been developed and tested with synthetic data.
+
+**Source Code:** Maintained in a separate private development repository while publication and security requirements are being reviewed.
+
+---
+
+### From Vendor Data to Vendor Intelligence
+
+*VendSight brings together data engineering, business analytics, and applied AI to explore how organizations can understand vendor performance through connected, evidence-based information.*
