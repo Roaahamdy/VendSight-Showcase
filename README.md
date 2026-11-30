@@ -1,62 +1,68 @@
 # VendSight
-### AI-Powered IT Vendor Management & SLA Analytics Platform
+### Local AI-Powered IT Vendor Intelligence Platform
 
-**Personal Project | AI Engineering · Data Engineering · Python**
+**AI Engineering · Data Engineering · Python · RAG · Local LLMs**
 
-VendSight is a local-first platform designed to support IT vendor management through intelligent SLA document retrieval, structured service request analytics, and automated Excel data processing.
+**Project Status:** Completed Functional Prototype | Enterprise Readiness in Progress
+
+VendSight is an independently developed AI-powered application designed to help IT Vendor Relationship Management teams analyze SLA compliance, service requests, vendor performance, and contractual documents.
+
+The application combines structured SQL analytics with Retrieval-Augmented Generation (RAG) and local language models to provide evidence-based vendor intelligence.
+
+## Application Preview
+
+![VendSight Overview Dashboard](overview.png)
+
+![VendSight Service Request Analytics](service_requests.png)
+
+*Screenshots from the working application using synthetic data.*
+
+## Key Features
+
+- **Hybrid AI Architecture:** Combines SQLite analytics with ChromaDB document retrieval.
+- **Local AI Assistant:** Uses Ollama and Qwen3 for natural-language vendor questions.
+- **Intelligent Tool Orchestration:** Routes questions to appropriate analytics and document-retrieval functions.
+- **RAG Document Intelligence:** Extracts and retrieves contractual SLA information from PDFs.
+- **Data Engineering Pipelines:** Processes vendor Excel reports, surveys, and SLA documents.
+- **SLA Analytics:** Calculates vendor compliance, incident severity, resolution times, and historical trends.
+- **Incident Intelligence:** Categorizes recurring service request issues and verifies associated records.
+- **Data Integrity:** Includes SHA-256 source verification, audit logging, and SQLite backups.
+- **Interactive Dashboards:** Provides vendor reporting and analytics through Streamlit and Plotly.
 
 ## Technology Stack
 
-**AI Engineering:** RAG, Ollama (Qwen2.5), Sentence Transformers, ChromaDB
+| Area | Technologies |
+|---|---|
+| AI / LLM | Ollama, Qwen3 |
+| RAG | ChromaDB, Sentence Transformers |
+| Backend | Python |
+| Data Engineering | pandas, openpyxl, SQLite |
+| Visualization | Streamlit, Plotly |
+| Document Processing | PyMuPDF |
+| Data Integrity | SHA-256, audit logging |
 
-**Data Engineering:** Python, SQL, pandas, openpyxl, ETL
+## Architecture
 
-**Database:** SQLite
+**Structured Data:** Excel → Validation & Ingestion → SQLite → Analytics
 
-**Tools:** Git, GitHub, DB Browser for SQLite
+**Unstructured Data:** SLA PDFs → Text Extraction → Embeddings → ChromaDB → Verified Retrieval
 
-## Implemented Features
+**AI Layer:** Intent Analysis → Tool Orchestration → Local Qwen3 → Evidence-Grounded Answers
 
-- Multi-vendor SLA document ingestion, embeddings, and semantic search.
-- Local LLM-powered question answering with source references.
-- Deterministic extraction of SLA response and resolution times.
-- Relational database for vendors, service requests, and SLA definitions.
-- SQL analytics for SR counts, severity, closure rates, and resolution times.
-- Initial automated Excel-to-SQL ingestion with validation and upsert logic.
+**Application:** Streamlit Dashboard and AI Vendor Assistant
 
-## System Architecture
+## Engineering Highlights
 
-**AI Pipeline**
+This project demonstrates practical experience with local LLM inference, RAG architecture, AI orchestration, ETL pipelines, SQL analytics, document verification, and modular Python application development.
 
-PDF Documents → Text Processing → Embeddings → ChromaDB → RAG → Local LLM
+Targeted tests have validated selected AI routing, hybrid retrieval, synchronization, and analytics scenarios.
 
-**Data Engineering Pipeline**
+## Current Limitations
 
-Excel Reports → pandas → Validation & Transformation → SQLite → SQL Analytics
+VendSight is a functional prototype using synthetic data, not a production-deployed enterprise application. Enterprise authentication, scalability testing, comprehensive automated testing, and deployment hardening remain future work.
 
-## Development Roadmap
+**Source code:** Maintained in a separate private development repository during security and publication review.
 
-- [x] Local RAG prototype
-- [x] Multi-vendor document retrieval
-- [x] Relational SQL database foundation
-- [x] Excel extraction and transformation
-- [ ] Verify repeat-import idempotency
-- [ ] Multi-vendor Excel ingestion
-- [ ] Automated SLA breach evaluation
-- [ ] SQL + RAG integration
-- [ ] Web dashboard and REST API
-- [ ] Automated testing and deployment
+---
 
-## Development Status
-
-**Active Development — Prototype**
-
-The project currently uses synthetic vendor agreements and service request records. The core document-retrieval workflow is functional, and the initial Excel-to-SQL import has executed successfully. Database verification and additional ETL testing remain in progress.
-
-## Security & Source Code
-
-VendSight is developed locally, with the full implementation maintained in a private repository.
-
-This public repository provides project documentation and development milestones without exposing private source code, databases, or vendor information.
-
-**Developed by Roaahamdy | 2026**
+**Independent AI & Data Engineering Portfolio Project**
